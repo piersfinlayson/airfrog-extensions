@@ -1,16 +1,16 @@
 # Extension Contributions
 
-Airfrog hosts extensions written by third-parties at
-[extensions.airfrog.org](https://extensions.airfrog.org/manifest.json). This
-means they appear in Install extensions in the Airfrog UI, and can be installed
-by name with the CLI:
+Airfrog hosts extensions written by third parties at
+[extensions.airfrog.org](https://extensions.airfrog.org/manifest.json). They
+appear in Install extensions in the Airfrog UI and can be installed by name with
+the CLI:
 
 ```bash
 airfrog extension install --extension third-party-extension
 ```
 
-The extension source stays in the third-party's own repository, and its UI on
-the third-party's own website.
+The extension source stays in its author's repository and its UI on the
+author's website.
 
 See [DEVELOPING](DEVELOPING.md) to write an extension.
 
@@ -26,8 +26,7 @@ See [DEVELOPING](DEVELOPING.md) to write an extension.
 
 ## extension-meta.json
 
-An extension contribution must include an `extension-meta.json` file in the
-extension's directory. Here is an example:
+For example:
 
 ```json
 {
@@ -46,8 +45,8 @@ extension's directory. Here is an example:
 
 | Field | Meaning |
 | --- | --- |
-| `name` | The short name of the extension. 1 to 32 lower case letters, digits and dashes, starting and ending with a letter or digit |
-| `display_name` | Short display string, to be displayed in the Extensions tab and as the name of the extension's own tab. May include spaces |
+| `name` | The extension's short name. 1 to 32 lowercase letters, digits and hyphens, starting and ending with a letter or digit |
+| `display_name` | Name displayed in the Extensions tab and on the extension's own tab. May include spaces |
 | `version` | A [semantic version](https://semver.org/), for example `1.0.0` |
 | `description` | One line description of the extension's purpose |
 | `author` | The extension author's name or a handle |
@@ -60,17 +59,17 @@ extension's directory. Here is an example:
 
 An extension must have `build_output`, `ui` or both.
 
-All of the above information is included in the manifest hosted publicly at
-https://extensions.airfrog.org.
+Every field is public in the extensions manifest at
+https://extensions.airfrog.org/manifest.json.
 
 Notes:
 
-- The file must be no larger than 2,048 bytes.
+- The file must be at most 2048 bytes.
 
 - The metadata of a published version can't be changed. To change it release a
   new version.
 
-- UIs on the same host name can read each other's browser data, so an extension
+- UIs on the same host name can read each other's browser data so an extension
   is rejected if another author's extension already uses its host name.
 
 ## Versioning
@@ -83,7 +82,7 @@ To release a new version of your extension, follow the
 Raise an issue [here](https://github.com/piersfinlayson/airfrog-extensions/issues/new?template=extension-publish.yml).
 
 Include:
-- The URL of a public repository holding your extension's source.
+- The URL of a public repository containing your extension's source.
 - The tag the package was built from.
 - The package. GitHub doesn't accept `.afx` attachments, so zip it.
 
@@ -95,20 +94,17 @@ The extension must:
 
 ## Publishing
 
-The project maintainer will respond to your issue with any questions, and,
-assuming your extension submission is accepted, publish your extension. The
-WASM module in the package is compiled for each Airfrog model as part of the
-publishing process.
+The Airfrog maintainer publishes an accepted extension. Its WASM module is
+compiled for each Airfrog model when it is published.
 
 ## Depublishing and Modifying Extensions
 
-Please [raise an issue](#raising-an-issue) with your request. A depublished
+[Raise an issue](#raising-an-issue) with your request. A depublished
 extension continues to work where it is already installed.
 
 ## Extension Lifetime
 
-The lifetime of a published extension is tied to the availability of its UI and
-source repository. If either become unavailable the extension may be
+An extension whose UI or source repository becomes unavailable may be
 depublished.
 
 ## Disclaimer
@@ -120,5 +116,4 @@ The Airfrog maintainer reserves the right to:
 The Airfrog maintainer provides no warranty for third-party extensions. The
 extension's license governs any warranties or lack thereof.
 
-In particular, the maintainer performs no review or auditing of third-party
-extensions that are published at https://extensions.airfrog.org.
+The Airfrog maintainer doesn't review or audit third-party extensions.

@@ -7,7 +7,7 @@ See [CONTRIBUTIONS](CONTRIBUTIONS.md) to have your extension published.
 
 ## UI
 
-The UI is a web page, displayed in a tab of the Airfrog UI. Host it on your own
+The UI is a web page displayed in a tab of the Airfrog UI. Host it on your own
 website at an `https://` address, for example using GitHub Pages.
 
 Use the Airfrog client library to connect to Airfrog:
@@ -25,13 +25,15 @@ const airfrog = await Airfrog.connectExtension();
 - The tab is resized to the height of the page. Don't size the page to the
   window, for example using `100vh`.
 - Only these requests from the [Airfrog WebSocket Protocol](https://github.com/piersfinlayson/airfrog-v2/blob/HEAD/docs/websocket-protocol.md)
-  are available. Other AIRFROG_CMD commands fail with `NOT_PERMITTED`:
+  are available:
   - CLAIM
   - RELEASE
   - TARGET_CMD
   - IDENTIFY
   - AIRFROG_CMD get commands
   - EXT_CMD to your own extension
+
+  Other AIRFROG_CMD commands fail with `NOT_PERMITTED`.
 
 To communicate with the WASM module:
 
@@ -70,19 +72,22 @@ A module must:
 - have memory that can't grow
 - import only from `afx`
 - not export `malloc`, `free` or AssemblyScript's allocator functions
-- return from each callback within 100 ms. A module that runs longer is
-  stopped.
+- return from each callback within 100 ms or be stopped
+
+Every rule `airfrog-ext package` checks is in its
+[README](https://github.com/piersfinlayson/airfrog-v2/blob/main/rust/airfrog-ext/README.md#package).
 
 ## Building the Package
 
 `airfrog-ext` is in the [airfrog-v2](https://github.com/piersfinlayson/airfrog-v2)
-repository. Build it in the `rust` directory:
+repository. Clone [airfrog-site](https://github.com/piersfinlayson/airfrog-site)
+alongside it, then build it in the `rust` directory:
 
 ```sh
 cargo build --release -p airfrog-ext
 ```
 
-A WASM module also requires `wamrc`. Build it in the repository using
+Packaging a WASM module also requires `wamrc`. Build it in the repository using
 `ci/build-wamrc.sh`, then set `AIRFROG_WAMRC` to it or copy it beside
 `airfrog-ext`.
 
@@ -93,17 +98,20 @@ extension directory, then build the package in that directory:
 airfrog-ext package
 ```
 
-This writes `NAME-VERSION.afx`.
+This creates `NAME-VERSION.afx`.
 
 ## Testing
 
-A package is unsigned, so Airfrog installs it only over serial or over the
-access point started by holding the recovery button for 3 seconds. Install
-it with the CLI over either:
+A package is unsigned, so it can only be installed over serial or the Airfrog
+Access Point started with the recovery button. Install it with the CLI using
+one of the following:
 
 ```sh
 airfrog extension install --file NAME-VERSION.afx
+airfrog extension install --file NAME-VERSION.afx --serial-adapter PORT
 ```
+
+For an extension with a WASM module, check the Extensions tab displays Running.
 
 To test a UI before hosting it, set `ui` to a local address, for example
 `http://localhost:8000/hello/`. Set it to its `https://` address and build the
