@@ -1,5 +1,164 @@
 {
   "type": "extensions",
   "version": 1,
-  "extensions": {}
+  "extensions": {
+    "memory-edit": {
+      "depublished": false,
+      "versions": [
+        {
+          "metadata": {
+            "name": "memory-edit",
+            "display_name": "Memory edit",
+            "version": "0.1.0",
+            "description": "Read and edit the target microcontroller's memory",
+            "author": "Piers Finlayson",
+            "contact": "https://github.com/piersfinlayson",
+            "source": "https://github.com/piersfinlayson/airfrog-ext-memory-edit",
+            "license": "MIT",
+            "firmware": [],
+            "ui": "https://memory-edit.ext.airfrog.org/"
+          },
+          "images": [
+            {
+              "model": 0,
+              "wamr": "0.0.0",
+              "url": "https://extensions.airfrog.org/memory-edit/0.1.0/wamr-0.0.0/model-0.bin",
+              "size": 514,
+              "sha256": "1b234eb470d74c691a2de9c1dbfbc4f5f8a8ae460ea8da48235451cd696c3b46"
+            }
+          ]
+        }
+      ]
+    },
+    "one-rom": {
+      "depublished": false,
+      "versions": [
+        {
+          "metadata": {
+            "name": "one-rom",
+            "display_name": "One ROM",
+            "version": "0.1.0",
+            "description": "Displays One ROM's firmware and slots, switches the slot served, and stops and runs One ROM",
+            "author": "Piers Finlayson",
+            "contact": "https://github.com/piersfinlayson",
+            "source": "https://github.com/piersfinlayson/one-rom-site",
+            "license": "MIT",
+            "firmware": [
+              "ONE_ROM"
+            ],
+            "ui": "https://onerom.org/airfrog/extensions/one-rom/0.1.0/"
+          },
+          "images": [
+            {
+              "model": 0,
+              "wamr": "0.0.0",
+              "url": "https://extensions.airfrog.org/one-rom/0.1.0/wamr-0.0.0/model-0.bin",
+              "size": 558,
+              "sha256": "df5fc7e20a55a1b8efa40d91d0a5ba29a93c2e91bc466bc52cafae9042b6870f"
+            }
+          ]
+        }
+      ]
+    },
+    "picoflash": {
+      "depublished": false,
+      "versions": [
+        {
+          "metadata": {
+            "name": "picoflash",
+            "display_name": "picoflash",
+            "version": "0.2.0",
+            "description": "Programs an RP2040 or RP2350 target with a UF2 or BIN file",
+            "author": "Piers Finlayson",
+            "contact": "https://github.com/piersfinlayson",
+            "source": "https://github.com/piersfinlayson/picoflash",
+            "license": "MIT",
+            "firmware": [],
+            "ui": "https://picoflash.org/releases/v0.2.0/airfrog/"
+          },
+          "images": [
+            {
+              "model": 0,
+              "wamr": "0.0.0",
+              "url": "https://extensions.airfrog.org/picoflash/0.2.0/wamr-0.0.0/model-0.bin",
+              "size": 514,
+              "sha256": "a251998ca4cc57f028e4c856ed2cd9306ffd81e014291d1aba67b84a15aaaab0"
+            }
+          ]
+        }
+      ]
+    },
+    "rgb": {
+      "depublished": false,
+      "versions": [
+        {
+          "metadata": {
+            "name": "rgb",
+            "display_name": "RGB",
+            "version": "0.1.0",
+            "description": "Control Airfrog's RGB LED",
+            "author": "Piers Finlayson",
+            "contact": "https://github.com/piersfinlayson",
+            "source": "https://github.com/piersfinlayson/airfrog-ext-rgb",
+            "license": "MIT",
+            "firmware": [],
+            "build_output": "build/rgb.wasm",
+            "ui": "https://rgb.ext.airfrog.org/"
+          },
+          "images": [
+            {
+              "model": 1,
+              "wamr": "2.4.5",
+              "url": "https://extensions.airfrog.org/rgb/0.1.0/wamr-2.4.5/model-1.bin",
+              "size": 10214,
+              "sha256": "813289dd04cd394cc2f50eb7dab41a169388f1f57994d8fb877bf60d716fe08c"
+            },
+            {
+              "model": 2,
+              "wamr": "2.4.5",
+              "url": "https://extensions.airfrog.org/rgb/0.1.0/wamr-2.4.5/model-2.bin",
+              "size": 9014,
+              "sha256": "02d82c49c66842628e748bcb5a31deebe46f87510fed5beadad22636ec8d147f"
+            }
+          ]
+        }
+      ]
+    },
+    "watchdog": {
+      "depublished": false,
+      "versions": [
+        {
+          "metadata": {
+            "name": "watchdog",
+            "display_name": "Watchdog",
+            "version": "0.1.0",
+            "description": "Resets the target microcontroller when its RAM heartbeat stops",
+            "author": "Piers Finlayson",
+            "contact": "https://github.com/piersfinlayson",
+            "source": "https://github.com/piersfinlayson/airfrog-ext-watchdog",
+            "license": "MIT",
+            "firmware": [],
+            "build_output": "build/watchdog.wasm",
+            "ui": "https://watchdog.ext.airfrog.org/"
+          },
+          "images": [
+            {
+              "model": 1,
+              "wamr": "2.4.5",
+              "url": "https://extensions.airfrog.org/watchdog/0.1.0/wamr-2.4.5/model-1.bin",
+              "size": 13026,
+              "sha256": "75580b5dd3b7487bff590a94bc38e19a0eeff0277f2ab1aee5b51930a94b6139"
+            },
+            {
+              "model": 2,
+              "wamr": "2.4.5",
+              "url": "https://extensions.airfrog.org/watchdog/0.1.0/wamr-2.4.5/model-2.bin",
+              "size": 11526,
+              "sha256": "eb669448cdbb80b5248d6ef46c2fbf93c5f54b288401eecf689d68240b38109e"
+            }
+          ]
+        }
+      ]
+    }
+  }
 }
