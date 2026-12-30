@@ -37,6 +37,7 @@ For example:
   "author": "Ada Lovelace",
   "contact": "https://github.com/ada",
   "source": "https://github.com/ada/airfrog-hello",
+  "homepage": "https://ada.github.io/airfrog-hello/about/",
   "license": "MIT",
   "firmware": [],
   "ui": "https://ada.github.io/airfrog-hello/"
@@ -52,6 +53,7 @@ For example:
 | `author` | The extension author's name or a handle |
 | `contact` | An email address or web address, for example `https://github.com/ada` |
 | `source` | The `https://` address of the repository the extension is built from |
+| `homepage` | The `https://` address of the extension's user documentation |
 | `license` | An [SPDX identifier](https://spdx.org/licenses/), for example `MIT`. Must permit Airfrog to distribute and host the extension |
 | `firmware` | The target firmware the extension is for, for example `["ONE_ROM"]`. `[]` for any target. The names are the firmware IDs in the [Airfrog WebSocket Protocol](https://github.com/piersfinlayson/airfrog-v2/blob/HEAD/docs/websocket-protocol.md#target) |
 | `build_output` | Optional. Path to the WASM module, relative to the extension directory |
@@ -65,6 +67,9 @@ https://extensions.airfrog.org/manifest.json.
 Notes:
 
 - The file must be at most 2048 bytes.
+
+- The homepage should contain a brief description of the extension and
+  instructions for using it.
 
 - The metadata of a published version can't be changed. To change it release a
   new version.
@@ -90,6 +95,7 @@ The extension must:
 - include the [`extension-meta.json`](#extension-metajson) the package was built
   from.
 - have its UI, if it has one, at the `ui` address.
+- be documented at the `homepage` address.
 - run on the latest released firmware, unmodified.
 
 ## Publishing
@@ -104,8 +110,8 @@ extension continues to work where it is already installed.
 
 ## Extension Lifetime
 
-An extension whose UI or source repository becomes unavailable may be
-depublished.
+An extension whose homepage, UI or source repository becomes unavailable may
+be depublished.
 
 ## Disclaimer
 

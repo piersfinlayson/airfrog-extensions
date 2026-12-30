@@ -35,6 +35,8 @@ body:
           required: true
         - label: Has any UI at the https:// address in extension-meta.json, on a website you control
           required: true
+        - label: Is documented at the homepage address in extension-meta.json
+          required: true
         - label: Was side-loaded from this package and tested on the latest released Airfrog firmware
           required: true
   - type: textarea

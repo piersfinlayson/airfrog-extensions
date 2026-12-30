@@ -157,11 +157,11 @@ airfrog-site's `urls.toml`. Set the repository variable
 `AIRFROG_SITE_REPOSITORY` to airfrog-site's GitHub repository, for example
 `OWNER/airfrog-site`. On a push it also enables `check-ui.yml`.
 
-## UI address check
+## UI and homepage address check
 
 `.github/workflows/check-ui.yml` runs every Monday, and from the Actions tab.
-It fetches the UI address of every version of each extension that isn't
-depublished, and opens an issue for each address that fails, unless an open
-issue for that address exists. GitHub disables a scheduled workflow after 60
-days without repository activity. Each run, and each push through
+It fetches the UI and homepage addresses of every version of each extension
+that isn't depublished, and opens an issue for each address that fails, unless
+an open issue for that address exists. GitHub disables a scheduled workflow
+after 60 days without repository activity. Each run, and each push through
 `verify.yml`, enables it again.

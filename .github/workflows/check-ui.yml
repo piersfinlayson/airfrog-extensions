@@ -1,11 +1,11 @@
-# Fetches the UI address of every version of each extension in manifest.json
-# that isn't depublished, and opens an issue for each address that fails,
-# unless an open issue for that address exists.
+# Fetches the UI and homepage addresses of every version of each extension in
+# manifest.json that isn't depublished, and opens an issue for each address that
+# fails, unless an open issue for that address exists.
 #
 # GitHub disables a scheduled workflow after 60 days without repository
 # activity. Each run enables this workflow again through the API, and
 # verify.yml enables it on every push.
-name: Check UI addresses
+name: Check UI and homepage addresses
 
 on:
   schedule:
@@ -23,25 +23,29 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Fetch each UI address
+      - name: Fetch each UI and homepage address
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Each line is a UI address, a tab and the versions that use it.
+          # Each line is UI or Homepage, an address and the versions that use
+          # it, separated by tabs.
           jq -r '[.extensions | to_entries[] | select(.value.depublished | not)
-                  | .key as $name | .value.versions[] | select(.metadata.ui)
-                  | {ui: .metadata.ui, version: "\($name) \(.metadata.version)"}]
-                 | group_by(.ui)[] | [.[0].ui, (map(.version) | join(", "))] | @tsv' manifest.json |
-          while IFS=$'\t' read -r ui versions; do
-            if error="$(curl -sS -f -L --max-time 30 -o /dev/null "${ui}" 2>&1)"; then
-              echo "OK ${ui}"
+                  | .key as $name | .value.versions[] | .metadata
+                  | "\($name) \(.version)" as $version
+                  | {kind: "UI", url: .ui}, {kind: "Homepage", url: .homepage}
+                  | select(.url) | . + {version: $version}]
+                 | group_by([.kind, .url])[]
+                 | [.[0].kind, .[0].url, (map(.version) | join(", "))] | @tsv' manifest.json |
+          while IFS=$'\t' read -r kind url versions; do
+            if error="$(curl -sS -f -L --max-time 30 -o /dev/null "${url}" 2>&1)"; then
+              echo "OK ${url}"
               continue
             fi
-            echo "Failed ${ui}: ${error}"
-            title="UI address fails: ${ui}"
+            echo "Failed ${url}: ${error}"
+            title="${kind} address fails: ${url}"
             open="$(gh issue list --state open --search "\"${title}\" in:title" --json title --jq '.[].title')"
             if grep -Fxq "${title}" <<< "${open}"; then
-              echo "An open issue exists for ${ui}"
+              echo "An open issue exists for ${url}"
               continue
             fi
             gh issue create --title "${title}" --body "$(printf 'Used by %s.\n\n```\n%s\n```\n' "${versions}" "${error}")"
