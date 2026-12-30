@@ -1,0 +1,14 @@
+{
+  "name": "rgb",
+  "display_name": "RGB",
+  "version": "0.1.1",
+  "description": "Control Airfrog's RGB LED",
+  "author": "Piers Finlayson",
+  "contact": "https://github.com/piersfinlayson",
+  "source": "https://github.com/piersfinlayson/airfrog-ext-rgb",
+  "homepage": "https://airfrog.org/extensions/rgb/",
+  "license": "MIT",
+  "firmware": [],
+  "build_output": "build/rgb.wasm",
+  "ui": "https://rgb.ext.airfrog.org/"
+}

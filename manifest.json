@@ -9,6 +9,30 @@
           "metadata": {
             "name": "memory-edit",
             "display_name": "Memory edit",
+            "version": "0.1.1",
+            "description": "Read and edit the target microcontroller's memory",
+            "author": "Piers Finlayson",
+            "contact": "https://github.com/piersfinlayson",
+            "source": "https://github.com/piersfinlayson/airfrog-ext-memory-edit",
+            "homepage": "https://airfrog.org/extensions/memory-edit/",
+            "license": "MIT",
+            "firmware": [],
+            "ui": "https://memory-edit.ext.airfrog.org/"
+          },
+          "images": [
+            {
+              "model": 0,
+              "wamr": "0.0.0",
+              "url": "https://extensions.airfrog.org/memory-edit/0.1.1/wamr-0.0.0/model-0.bin",
+              "size": 574,
+              "sha256": "a8f43095ef2707a55b194780068573e6eacf69f16cf314b759616391137f64c7"
+            }
+          ]
+        },
+        {
+          "metadata": {
+            "name": "memory-edit",
+            "display_name": "Memory edit",
             "version": "0.1.0",
             "description": "Read and edit the target microcontroller's memory",
             "author": "Piers Finlayson",
@@ -33,6 +57,32 @@
     "one-rom": {
       "depublished": false,
       "versions": [
+        {
+          "metadata": {
+            "name": "one-rom",
+            "display_name": "One ROM",
+            "version": "0.1.1",
+            "description": "Displays One ROM's firmware and slots, switches the slot served, and stops and runs One ROM",
+            "author": "Piers Finlayson",
+            "contact": "https://github.com/piersfinlayson",
+            "source": "https://github.com/piersfinlayson/one-rom-site",
+            "homepage": "https://onerom.org/airfrog/extensions/one-rom/",
+            "license": "MIT",
+            "firmware": [
+              "ONE_ROM"
+            ],
+            "ui": "https://onerom.org/airfrog/extensions/one-rom/0.1.0/"
+          },
+          "images": [
+            {
+              "model": 0,
+              "wamr": "0.0.0",
+              "url": "https://extensions.airfrog.org/one-rom/0.1.1/wamr-0.0.0/model-0.bin",
+              "size": 622,
+              "sha256": "d985f78a4d32c7f29991bef76e4092d12cba06427ac3a7d760abed4dcc95e209"
+            }
+          ]
+        },
         {
           "metadata": {
             "name": "one-rom",
@@ -67,6 +117,30 @@
           "metadata": {
             "name": "picoflash",
             "display_name": "picoflash",
+            "version": "0.2.1",
+            "description": "Programs an RP2040 or RP2350 target with a UF2 or BIN file",
+            "author": "Piers Finlayson",
+            "contact": "https://github.com/piersfinlayson",
+            "source": "https://github.com/piersfinlayson/picoflash",
+            "homepage": "https://picoflash.org/airfrog-extension/",
+            "license": "MIT",
+            "firmware": [],
+            "ui": "https://picoflash.org/releases/v0.2.0/airfrog/"
+          },
+          "images": [
+            {
+              "model": 0,
+              "wamr": "0.0.0",
+              "url": "https://extensions.airfrog.org/picoflash/0.2.1/wamr-0.0.0/model-0.bin",
+              "size": 570,
+              "sha256": "4f9e730c2a9422bfa4f04180704c3907c1aae62918123ffbf646db439f7bb922"
+            }
+          ]
+        },
+        {
+          "metadata": {
+            "name": "picoflash",
+            "display_name": "picoflash",
             "version": "0.2.0",
             "description": "Programs an RP2040 or RP2350 target with a UF2 or BIN file",
             "author": "Piers Finlayson",
@@ -91,6 +165,38 @@
     "rgb": {
       "depublished": false,
       "versions": [
+        {
+          "metadata": {
+            "name": "rgb",
+            "display_name": "RGB",
+            "version": "0.1.1",
+            "description": "Control Airfrog's RGB LED",
+            "author": "Piers Finlayson",
+            "contact": "https://github.com/piersfinlayson",
+            "source": "https://github.com/piersfinlayson/airfrog-ext-rgb",
+            "homepage": "https://airfrog.org/extensions/rgb/",
+            "license": "MIT",
+            "firmware": [],
+            "build_output": "build/rgb.wasm",
+            "ui": "https://rgb.ext.airfrog.org/"
+          },
+          "images": [
+            {
+              "model": 1,
+              "wamr": "2.4.5",
+              "url": "https://extensions.airfrog.org/rgb/0.1.1/wamr-2.4.5/model-1.bin",
+              "size": 10266,
+              "sha256": "d9fe51ff43d9cd736b8eb211c9d6bb77a2555b2cf01e89f5910d1c321eac6c8d"
+            },
+            {
+              "model": 2,
+              "wamr": "2.4.5",
+              "url": "https://extensions.airfrog.org/rgb/0.1.1/wamr-2.4.5/model-2.bin",
+              "size": 9066,
+              "sha256": "a0092bdd3ec02c14dbe536a6a45be56cf9c167c45d94efe168ebf8ad5356aef2"
+            }
+          ]
+        },
         {
           "metadata": {
             "name": "rgb",
@@ -127,6 +233,38 @@
     "watchdog": {
       "depublished": false,
       "versions": [
+        {
+          "metadata": {
+            "name": "watchdog",
+            "display_name": "Watchdog",
+            "version": "0.1.1",
+            "description": "Resets the target microcontroller when its RAM heartbeat stops",
+            "author": "Piers Finlayson",
+            "contact": "https://github.com/piersfinlayson",
+            "source": "https://github.com/piersfinlayson/airfrog-ext-watchdog",
+            "homepage": "https://airfrog.org/extensions/watchdog/",
+            "license": "MIT",
+            "firmware": [],
+            "build_output": "build/watchdog.wasm",
+            "ui": "https://watchdog.ext.airfrog.org/"
+          },
+          "images": [
+            {
+              "model": 1,
+              "wamr": "2.4.5",
+              "url": "https://extensions.airfrog.org/watchdog/0.1.1/wamr-2.4.5/model-1.bin",
+              "size": 13082,
+              "sha256": "37f0a9100940f2cf99ae1865e62dfb296b270ee32aee9c3d73baf28a32d72ce5"
+            },
+            {
+              "model": 2,
+              "wamr": "2.4.5",
+              "url": "https://extensions.airfrog.org/watchdog/0.1.1/wamr-2.4.5/model-2.bin",
+              "size": 11582,
+              "sha256": "c4ed33f3bc2beba4525df6b6870923ce875cc646917b0112b828e8938465683a"
+            }
+          ]
+        },
         {
           "metadata": {
             "name": "watchdog",
