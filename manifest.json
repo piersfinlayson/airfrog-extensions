@@ -117,6 +117,30 @@
           "metadata": {
             "name": "picoflash",
             "display_name": "picoflash",
+            "version": "0.2.2",
+            "description": "Programs an RP2040 or RP2350 target with a UF2 or BIN file",
+            "author": "Piers Finlayson",
+            "contact": "https://github.com/piersfinlayson",
+            "source": "https://github.com/piersfinlayson/picoflash",
+            "homepage": "https://picoflash.org/airfrog-extension/",
+            "license": "MIT",
+            "firmware": [],
+            "ui": "https://picoflash.org/releases/v0.2.2/airfrog/"
+          },
+          "images": [
+            {
+              "model": 0,
+              "wamr": "0.0.0",
+              "url": "https://extensions.airfrog.org/picoflash/0.2.2/wamr-0.0.0/model-0.bin",
+              "size": 570,
+              "sha256": "754c5cbd4c415fe1d59beb7265d5068655e0fabb7d8bc05d72bd0a29ad53f56c"
+            }
+          ]
+        },
+        {
+          "metadata": {
+            "name": "picoflash",
+            "display_name": "picoflash",
             "version": "0.2.1",
             "description": "Programs an RP2040 or RP2350 target with a UF2 or BIN file",
             "author": "Piers Finlayson",
