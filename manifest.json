@@ -261,6 +261,38 @@
           "metadata": {
             "name": "watchdog",
             "display_name": "Watchdog",
+            "version": "0.1.2",
+            "description": "Resets the target microcontroller when its RAM heartbeat stops",
+            "author": "Piers Finlayson",
+            "contact": "https://github.com/piersfinlayson",
+            "source": "https://github.com/piersfinlayson/airfrog-ext-watchdog",
+            "homepage": "https://airfrog.org/extensions/watchdog/",
+            "license": "MIT",
+            "firmware": [],
+            "build_output": "build/watchdog.wasm",
+            "ui": "https://watchdog.ext.airfrog.org/"
+          },
+          "images": [
+            {
+              "model": 1,
+              "wamr": "2.4.5",
+              "url": "https://extensions.airfrog.org/watchdog/0.1.2/wamr-2.4.5/model-1.bin",
+              "size": 13202,
+              "sha256": "7b6be909201183ba72977e4ff01ad5c18de9e2229694a32c336c5ba0febd31a7"
+            },
+            {
+              "model": 2,
+              "wamr": "2.4.5",
+              "url": "https://extensions.airfrog.org/watchdog/0.1.2/wamr-2.4.5/model-2.bin",
+              "size": 11626,
+              "sha256": "92ea4a3df81c842c6ff3479118a2918b687e1110e19ec8ae16bd919191f71e23"
+            }
+          ]
+        },
+        {
+          "metadata": {
+            "name": "watchdog",
+            "display_name": "Watchdog",
             "version": "0.1.1",
             "description": "Resets the target microcontroller when its RAM heartbeat stops",
             "author": "Piers Finlayson",
